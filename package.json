@@ -1,6 +1,6 @@
 {
   "name": "tyresaathi",
-  "version": "1.13.0",
+  "version": "1.13.1",
   "private": true,
   "type": "module",
   "engines": {
@@ -35,7 +35,8 @@
     "bundle:release": "npm run check:versions && npm run build && cap sync android && cap sync ios && node scripts/bundle-release.js",
     "test:management": "node tests/management-ui.cjs",
     "test:notifications": "node tests/notifications-ui.cjs",
-    "test:tyre-import": "node tests/tyre-import-ui.cjs"
+    "test:tyre-import": "node tests/tyre-import-ui.cjs",
+    "test:cost-routing": "node tests/cost-report-vercel-ui.cjs"
   },
   "dependencies": {
     "@capacitor/android": "7.6.9",

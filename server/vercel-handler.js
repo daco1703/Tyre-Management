@@ -5,13 +5,54 @@ import { appVersion } from "../shared/release.js";
 // destination URL instead of the original URL to a Node function.
 export function restoreApiPath(req) {
   const url = new URL(req.url, "http://function.internal");
-  const path = url.searchParams.get("__fleetPath");
+  const ownQuery = Object.getOwnPropertyDescriptor(req, "query");
+  const parsedQuery = ownQuery ? req.query : null;
+  const path =
+    url.searchParams.get("__fleetPath") ??
+    (typeof parsedQuery?.__fleetPath === "string"
+      ? parsedQuery.__fleetPath
+      : null);
+  if (path !== null && !/^[a-zA-Z0-9/_-]*$/.test(path)) return false;
   url.searchParams.delete("__fleetPath");
   if (url.pathname === "/api/index" && path !== null) {
-    if (!/^[a-zA-Z0-9/_-]*$/.test(path)) return false;
     url.pathname = `/api/${path.replace(/^\/+/, "")}`;
   }
+  // Older Vercel rewrites also append their named catch-all capture as `path`.
+  // Remove only a single capture matching our explicit routing marker; other
+  // query keys/duplicates still reach the API's normal filter validation.
+  const legacyPaths = url.searchParams.getAll("path");
+  if (path !== null && legacyPaths.length === 1 && legacyPaths[0] === path)
+    url.searchParams.delete("path");
   req.url = `${url.pathname}${url.search}`;
+
+  // Vercel's Node helper can have parsed the old URL into an own/lazy query
+  // property already. Updating req.url alone does not refresh that property.
+  if (parsedQuery && typeof parsedQuery === "object") {
+    const query = { ...parsedQuery };
+    delete query.__fleetPath;
+    if (path !== null && query.path === path) delete query.path;
+    if (ownQuery.configurable) {
+      Object.defineProperty(req, "query", {
+        value: query,
+        configurable: true,
+        enumerable: ownQuery.enumerable,
+        writable: true,
+      });
+    } else if (ownQuery.writable) req.query = query;
+    else {
+      // Keep compatibility with read-only getters returning a mutable object.
+      const internalKeys = [
+        "__fleetPath",
+        ...(path !== null && parsedQuery.path === path ? ["path"] : []),
+      ];
+      for (const key of internalKeys)
+        if (
+          Object.hasOwn(parsedQuery, key) &&
+          !Reflect.deleteProperty(parsedQuery, key)
+        )
+          return false;
+    }
+  }
   return true;
 }
 

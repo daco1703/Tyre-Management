@@ -1,6 +1,8 @@
 # Website, Android and iOS downloads
 
-[Download Android APK 1.13.0](https://github.com/daco1703/Tyre-Management/blob/main/downloads/Shepards-Tyre-Management-1.13-test.apk?raw=true)
+[Download Android APK 1.13.1](https://github.com/daco1703/Tyre-Management/blob/main/downloads/Shepards-Tyre-Management-1.13.1-test.apk?raw=true)
+
+**Cost report fix (1.13.1):** fixes the false invalid-filter error on Vercel. Saved prices and invoice records are preserved. After the server deployment, use Reports → Tyre costs → Try again; the server fix works with existing app versions.
 
 **Import fix (1.13):** whole-number invoice cells and cached formula amounts are accepted when valid; invoice and amount remain required. Nylon is available in manual entry, Excel import and admin correction. Existing Radial/Horse records and history are preserved. Use text for leading zeros or invoice IDs longer than 15 digits.
 
@@ -10,13 +12,13 @@ Install over the earlier build without uninstalling. The package ID and test sig
 
 **iPhone/iPad without a Mac:** open [the website](https://tyre-management-shepards.vercel.app/) in Safari, choose **Share → Add to Home Screen**, enable **Open as Web App** if offered, then tap **Add**. The iOS interface supports English/Hindi, light/dark appearance and floating navigation. It uses the same account and fleet records and requires internet.
 
-[iOS project and shared source 1.13.0 ZIP](https://github.com/daco1703/Tyre-Management/blob/main/downloads/Shepards-Tyre-Management-1.13.0-ios-project-source.zip?raw=true) · [Compiled web client 1.13.0 ZIP](https://github.com/daco1703/Tyre-Management/blob/main/downloads/Shepards-Tyre-Management-1.13.0-web-client.zip?raw=true)
+[iOS project and shared source 1.13.1 ZIP](https://github.com/daco1703/Tyre-Management/blob/main/downloads/Shepards-Tyre-Management-1.13.1-ios-project-source.zip?raw=true) · [Compiled web client 1.13.1 ZIP](https://github.com/daco1703/Tyre-Management/blob/main/downloads/Shepards-Tyre-Management-1.13.1-web-client.zip?raw=true)
 
 The iOS ZIP contains a Swift Package Manager Xcode project and the shared source. It is **not an installable IPA**. Native iPhone builds require macOS/Xcode and Apple signing. GitHub workflows provide an unsigned simulator build and an optional manual signing path once the owner supplies Apple credentials privately. See [iOS build instructions](../docs/IOS_BUILD.md) and [release instructions](../docs/RELEASING.md). The web-client ZIP needs the existing working API; uploading static files alone does not provide login or storage.
 
 **Admin:** Team & settings → Add staff → enter a unique username, password and confirmation. Only admin can add or remove staff. Removing access retains the employee's historical log entries.
 
-All accounts share live vehicle/tyre records. Each entry includes the authenticated username and timestamp. Losing internet displays **You are offline. Please connect to the internet.** and blocks entries until reconnection. Offline login and public staff signup have been removed. Deploy server version **1.13.0** on Vercel with the existing private Neon/PostgreSQL connection. Vercel hosts both the website and API. Deployment access must be public for staff phones; the app's own login protects records. Changing the app's address does not import old records or configure DNS. Normal client updates do not reset the database.
+All accounts share live vehicle/tyre records. Each entry includes the authenticated username and timestamp. Losing internet displays **You are offline. Please connect to the internet.** and blocks entries until reconnection. Offline login and public staff signup have been removed. Deploy server version **1.13.1** on Vercel with the existing private Neon/PostgreSQL connection. Vercel hosts both the website and API. Deployment access must be public for staff phones; the app's own login protects records. Changing the app's address does not import old records or configure DNS. Normal client updates do not reset the database.
 
 Old phone-only records are not deleted or automatically uploaded to the server. Export any needed local records using the old version before upgrading. This version uses shared-server records only.
 

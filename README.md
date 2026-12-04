@@ -2,6 +2,10 @@
 
 English/Hindi tyre logbook for Shepards Shipping Services. Website, Android and iOS use one shared server and require internet. Fresh native installations default to the confirmed production server **https://tyre-management-shepards.vercel.app/**; updates retain an explicitly saved HTTPS server. This is an original implementation, inspired by the requested tyre-management workflows.
 
+## Vercel cost-report routing fix (1.13.1)
+
+The cost report now removes Vercel's internal routing fields before validating report filters, including requests already parsed by Vercel's Node helper. This fixes the false “Choose a valid cost type, brand and grouping” error for valid selections. Stored invoices and prices are retained; the repair changes request handling only. Existing website and phone clients can retry the cost report after the server update. Admin-only access and validation of ordinary filters remain enforced.
+
 ## Excel invoice import and Nylon tyres (1.13)
 
 Tyre import accepts ordinary whole-number invoice cells as well as text invoice references. Numeric IDs are converted to text before saving; use Text cells for leading zeros or references longer than Excel's 15-digit precision. Both invoice and amount remain required. Cached formula amounts are read without executing formulas. Preview keeps a valid invoice or amount visible when another field needs correction. Existing templates remain supported.

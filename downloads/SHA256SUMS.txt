@@ -26,3 +26,7 @@ a001d0dad50ce86a5a9c1073547d955b6d5f5ee2793976891a671adc7b7654bf  Shepards-Tyre-
 5977880ef136273b7174d633c988bc50675f955a5aa7a772c0b2eac7fa0b21fa  Shepards-Tyre-Management-1.13.0-bundles-SHA256SUMS.txt
 11f678169f57c3717c1e003e09115003173ca64feaf1e76f340ed4ad41c5f045  Shepards-Tyre-Management-1.13.0-ios-project-source.zip
 dbabab35142946e60687d9bbf03d9d6f32081f9380b4558e701ea422608a51bc  Shepards-Tyre-Management-1.13.0-web-client.zip
+b5f1c1544f9b365f656d6321070342ff7ed1646547ac00689cb4da8cda1193a3  Shepards-Tyre-Management-1.13.1-bundles-SHA256SUMS.txt
+d3dbd50be9e883f85d4651b0592fd6321c20fc659b8def79fc0af153885b2a0b  Shepards-Tyre-Management-1.13.1-ios-project-source.zip
+d7f16e6e7b1fe17a2e1a8044e613e8e7f906ebab70cd22b2894ae9e5b4044f4f  Shepards-Tyre-Management-1.13.1-test.apk
+d76ec061571cfedbccd64aeae3b293e6483d7113b66a4a54d0986135c2d9cbc7  Shepards-Tyre-Management-1.13.1-web-client.zip
