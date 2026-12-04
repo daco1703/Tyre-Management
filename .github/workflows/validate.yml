@@ -34,6 +34,7 @@ jobs:
       - run: npm run test:login
       - run: npm run test:ios
       - run: npm run test:management
+      - run: npm run test:tyre-import
       - run: npm run test:notifications
       - uses: actions/upload-artifact@v6
         with:

@@ -1,11 +1,11 @@
 import { constructions } from "./catalogue.js";
-import { normalizeInvoice } from "./costs.js";
+import { normalizeInvoice, parseInrPaise, MAX_AMOUNT_PAISE } from "./costs.js";
 export const MAX_TYRE_IMPORT_ROWS = 200;
 export const TYRE_HEADERS = [
   "Tyre ID",
   "Manufacturer",
   "Condition (New/Used/Remold)",
-  "Tyre Type (Radial/Horse)",
+  "Tyre Type (Radial/Horse/Nylon)",
   "Previous km",
   "Invoice No",
   "Amount (INR)",
@@ -29,6 +29,7 @@ const aliases = {
   brand: ["Manufacturer", "Brand", "Tyre Brand", "निर्माता", "ब्रांड"],
   type: ["Condition (New/Used/Remold)", "Condition", "स्थिति"],
   construction: [
+    "Tyre Type (Radial/Horse/Nylon)",
     "Tyre Type (Radial/Horse)",
     "Tyre Type",
     "Construction",
@@ -91,8 +92,25 @@ export function normalizeTyre(record) {
     distance > 99999999
   )
     errors.push("invalidKm");
-  const invoice = normalizeInvoice(record);
+  // Excel stores an ordinary all-digit invoice ID as a number unless the cell
+  // is explicitly Text. Convert only whole IDs within Excel's 15-digit
+  // precision; longer IDs and leading zeros must be supplied as text.
+  const invoiceNo =
+    typeof record.invoiceNo === "number" &&
+    Number.isSafeInteger(record.invoiceNo) &&
+    record.invoiceNo >= 0 &&
+    record.invoiceNo <= 999999999999999
+      ? String(record.invoiceNo)
+      : record.invoiceNo;
+  const invoice = normalizeInvoice({ ...record, invoiceNo });
   if (invoice.error) errors.push(invoice.error);
+  const previewAmount = !blank(record.amount)
+    ? parseInrPaise(record.amount)
+    : Number.isSafeInteger(record.amountPaise) &&
+        record.amountPaise >= 0 &&
+        record.amountPaise <= MAX_AMOUNT_PAISE
+      ? record.amountPaise
+      : null;
   return {
     value: {
       serial,
@@ -103,9 +121,12 @@ export function normalizeTyre(record) {
       ...(invoice.error
         ? {
             invoiceNo:
-              typeof record.invoiceNo === "string"
-                ? record.invoiceNo.trim()
-                : "",
+              typeof invoiceNo === "string"
+                ? invoiceNo.trim()
+                : typeof invoiceNo === "number" && Number.isFinite(invoiceNo)
+                  ? String(invoiceNo)
+                  : "",
+            ...(previewAmount !== null ? { amountPaise: previewAmount } : {}),
           }
         : invoice),
     },

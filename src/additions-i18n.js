@@ -7,7 +7,7 @@ export const additionsEn = {
   invoiceRequired:
     "Enter both the invoice number and the amount for this tyre.",
   invalidInvoice:
-    "Enter an invoice number as text, up to 100 characters. Keep leading zeros as text in Excel.",
+    "Enter an invoice number up to 100 characters. Excel accepts text or whole-number cells; use text for leading zeros or identifiers longer than 15 digits.",
   invalidAmount:
     "Enter a valid non-negative amount in rupees with at most two decimal places.",
   editTyre: "Edit tyre details",
@@ -35,7 +35,7 @@ export const additionsEn = {
   importTyreHelp:
     "Import tyres from an Excel workbook (.xlsx). Each row needs a tyre number, manufacturer, invoice number and amount in rupees.",
   importTyreDefaults:
-    "Invoice number and amount are required for every new row. Keep tyre and invoice numbers as text to preserve zeros. Condition, construction and previous km are optional; defaults are New, Radial and 0. Maximum 200 rows / 2 MB.",
+    "Invoice number and amount are required for every new row. Invoice IDs can be text or whole-number cells; use text for leading zeros or identifiers longer than 15 digits. Keep tyre IDs as text. Condition, tyre type and previous km are optional; defaults are New, Radial and 0. Choose Radial, Horse or Nylon. Maximum 200 rows / 2 MB.",
   nsdReminderHint:
     "The next NSD reminder follows the interval selected by the admin. It never blocks entries.",
   move_updateTyre: "Tyre details corrected",
@@ -52,7 +52,7 @@ export const additionsHi = {
     "कर सहित इस टायर की राशि दर्ज करें। एक बिल में कई टायर हों तो कुल राशि उनमें बाँटें; हर टायर में बिल की पूरी राशि न दोहराएँ।",
   invoiceRequired: "इस टायर का बिल नंबर और राशि दोनों दर्ज करें।",
   invalidInvoice:
-    "बिल नंबर टेक्स्ट में, अधिकतम 100 अक्षरों में दर्ज करें। Excel में आगे के शून्य बनाए रखने के लिए टेक्स्ट का उपयोग करें।",
+    "अधिकतम 100 अक्षरों का बिल नंबर दर्ज करें। Excel में टेक्स्ट या पूर्णांक सेल स्वीकार हैं; आगे के शून्य और 15 से अधिक अंकों वाले नंबर बचाने के लिए Text रखें।",
   invalidAmount:
     "रुपये में शून्य या उससे अधिक राशि दर्ज करें, अधिकतम दो दशमलव अंकों के साथ।",
   editTyre: "टायर की जानकारी बदलें",
@@ -79,7 +79,7 @@ export const additionsHi = {
   importTyreHelp:
     "Excel (.xlsx) से टायर आयात करें। हर पंक्ति में टायर नंबर, निर्माता, बिल नंबर और रुपये में राशि आवश्यक है।",
   importTyreDefaults:
-    "हर नई पंक्ति में बिल नंबर और राशि आवश्यक हैं। आगे के शून्य बनाए रखने के लिए टायर और बिल नंबर टेक्स्ट में रखें। स्थिति, बनावट और पुराने किमी वैकल्पिक हैं; डिफ़ॉल्ट नया, रेडियल और 0 हैं। अधिकतम 200 पंक्तियाँ / 2 MB।",
+    "हर नई पंक्ति में बिल नंबर और राशि आवश्यक हैं। बिल नंबर टेक्स्ट या पूर्णांक सेल हो सकता है; आगे के शून्य और 15 से अधिक अंकों वाले नंबर बचाने के लिए Text रखें। टायर आईडी टेक्स्ट में रखें। स्थिति, प्रकार और पुराने किमी वैकल्पिक हैं; डिफ़ॉल्ट नया, रेडियल और 0 हैं। Radial, Horse या Nylon चुनें। अधिकतम 200 पंक्तियाँ / 2 MB।",
   nsdReminderHint:
     "अगला NSD रिमाइंडर एडमिन की चुनी अवधि के अनुसार होगा। इससे एंट्री नहीं रुकती।",
   move_updateTyre: "टायर की जानकारी सुधारी गई",

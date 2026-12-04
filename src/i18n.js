@@ -423,7 +423,8 @@ export const en = {
   construction: "Tyre type",
   construction_radial: "Radial",
   construction_horse: "Horse",
-  invalidConstruction: "Choose Radial or Horse.",
+  construction_nylon: "Nylon",
+  invalidConstruction: "Choose Radial, Horse or Nylon.",
 
   customBrand: "Manufacturer name",
   companyBranding: "Company branding",
@@ -475,7 +476,7 @@ export const en = {
   importTyreHelp:
     "Import tyres from an Excel workbook (.xlsx). Download the template, fill one tyre per row, and review the preview before saving.",
   importTyreDefaults:
-    "Tyre ID and manufacturer are required. Blank condition = New, blank tyre type = Radial, blank previous km = 0. Use New/Used/Remold and Radial/Horse. Up to 200 rows and 2 MB. Format tyre IDs as text to keep leading zeros.",
+    "Tyre ID and manufacturer are required. Blank condition = New, blank tyre type = Radial, blank previous km = 0. Use New/Used/Remold and Radial/Horse/Nylon. Up to 200 rows and 2 MB. Format tyre IDs as text to keep leading zeros.",
   importTyrePreviewHint:
     "Only Ready rows will be added to garage stock. Duplicate IDs and invalid rows are skipped. Existing tyres and their history stay intact. New and freshly remolded tyres start at 100% NSD.",
   importTyreMissingHeader:
@@ -927,7 +928,8 @@ export const hi = {
   construction: "टायर का प्रकार",
   construction_radial: "रेडियल",
   construction_horse: "Horse",
-  invalidConstruction: "रेडियल या Horse चुनें।",
+  construction_nylon: "नायलॉन",
+  invalidConstruction: "रेडियल, Horse या नायलॉन चुनें।",
 
   customBrand: "निर्माता का नाम",
   companyBranding: "कंपनी की ब्रांडिंग",
@@ -976,7 +978,7 @@ export const hi = {
   importTyreHelp:
     "Excel वर्कबुक (.xlsx) से टायर जोड़ें। टेम्पलेट डाउनलोड करें, हर पंक्ति में एक टायर भरें और सेव करने से पहले प्रीव्यू जाँचें।",
   importTyreDefaults:
-    "टायर आईडी और निर्माता ज़रूरी हैं। खाली स्थिति = New, खाली प्रकार = Radial, खाली पिछले किमी = 0। New/Used/Remold और Radial/Horse लिखें। अधिकतम 200 पंक्तियाँ, 2 MB। शुरुआती शून्य बचाने के लिए आईडी को Excel में Text रखें।",
+    "टायर आईडी और निर्माता ज़रूरी हैं। खाली स्थिति = New, खाली प्रकार = Radial, खाली पिछले किमी = 0। New/Used/Remold और Radial/Horse/Nylon लिखें। अधिकतम 200 पंक्तियाँ, 2 MB। शुरुआती शून्य बचाने के लिए आईडी को Excel में Text रखें।",
   importTyrePreviewHint:
     "केवल तैयार पंक्तियाँ गैराज स्टॉक में जुड़ेंगी। डुप्लिकेट और गलत आईडी छोड़ी जाएँगी। पुराने टायर और इतिहास सुरक्षित रहेंगे। नए और ताज़ा रीमोल्ड टायर 100% NSD से शुरू होंगे।",
   importTyreMissingHeader:

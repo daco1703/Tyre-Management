@@ -1,5 +1,5 @@
 export const vehicleClasses = ["BS3", "BS4", "BS6"];
-export const constructions = ["radial", "horse"];
+export const constructions = ["radial", "horse", "nylon"];
 export const defaultTyreSize = "295/90 R20";
 // Dropdown choices only. Other manufacturer names remain valid as custom entries.
 export const manufacturers = [

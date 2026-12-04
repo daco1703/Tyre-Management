@@ -1,6 +1,8 @@
 # Website, Android and iOS downloads
 
-[Download Android APK 1.12.0](https://github.com/daco1703/Tyre-Management/blob/main/downloads/Shepards-Tyre-Management-1.12-test.apk?raw=true)
+[Download Android APK 1.13.0](https://github.com/daco1703/Tyre-Management/blob/main/downloads/Shepards-Tyre-Management-1.13-test.apk?raw=true)
+
+**Import fix (1.13):** whole-number invoice cells and cached formula amounts are accepted when valid; invoice and amount remain required. Nylon is available in manual entry, Excel import and admin correction. Existing Radial/Horse records and history are preserved. Use text for leading zeros or invoice IDs longer than 15 digits.
 
 **Reminders (1.12):** sign in, open **Team & settings → Notifications**, enable this device and grant notification permission. Choose NSD, inspections, driver-change and licence reminders separately. The supplied APK schedules phone alerts from its last synced records without Firebase. Reopen it regularly to refresh schedules. Remote delivery uses current server records and needs private Vercel/Firebase/Apple setup as applicable; see [notification setup](../docs/PUSH_SETUP.md). iPhone Home Screen Web Push needs the daily Vercel job and does not need Firebase or a native IPA.
 
@@ -8,13 +10,13 @@ Install over the earlier build without uninstalling. The package ID and test sig
 
 **iPhone/iPad without a Mac:** open [the website](https://tyre-management-shepards.vercel.app/) in Safari, choose **Share → Add to Home Screen**, enable **Open as Web App** if offered, then tap **Add**. The iOS interface supports English/Hindi, light/dark appearance and floating navigation. It uses the same account and fleet records and requires internet.
 
-[iOS project and shared source 1.12.0 ZIP](https://github.com/daco1703/Tyre-Management/blob/main/downloads/Shepards-Tyre-Management-1.12.0-ios-project-source.zip?raw=true) · [Compiled web client 1.12.0 ZIP](https://github.com/daco1703/Tyre-Management/blob/main/downloads/Shepards-Tyre-Management-1.12.0-web-client.zip?raw=true)
+[iOS project and shared source 1.13.0 ZIP](https://github.com/daco1703/Tyre-Management/blob/main/downloads/Shepards-Tyre-Management-1.13.0-ios-project-source.zip?raw=true) · [Compiled web client 1.13.0 ZIP](https://github.com/daco1703/Tyre-Management/blob/main/downloads/Shepards-Tyre-Management-1.13.0-web-client.zip?raw=true)
 
 The iOS ZIP contains a Swift Package Manager Xcode project and the shared source. It is **not an installable IPA**. Native iPhone builds require macOS/Xcode and Apple signing. GitHub workflows provide an unsigned simulator build and an optional manual signing path once the owner supplies Apple credentials privately. See [iOS build instructions](../docs/IOS_BUILD.md) and [release instructions](../docs/RELEASING.md). The web-client ZIP needs the existing working API; uploading static files alone does not provide login or storage.
 
 **Admin:** Team & settings → Add staff → enter a unique username, password and confirmation. Only admin can add or remove staff. Removing access retains the employee's historical log entries.
 
-All accounts share live vehicle/tyre records. Each entry includes the authenticated username and timestamp. Losing internet displays **You are offline. Please connect to the internet.** and blocks entries until reconnection. Offline login and public staff signup have been removed. Deploy server version **1.12.0** on Vercel with the existing private Neon/PostgreSQL connection. Vercel hosts both the website and API. Deployment access must be public for staff phones; the app's own login protects records. Changing the app's address does not import old records or configure DNS. Normal client updates do not reset the database.
+All accounts share live vehicle/tyre records. Each entry includes the authenticated username and timestamp. Losing internet displays **You are offline. Please connect to the internet.** and blocks entries until reconnection. Offline login and public staff signup have been removed. Deploy server version **1.13.0** on Vercel with the existing private Neon/PostgreSQL connection. Vercel hosts both the website and API. Deployment access must be public for staff phones; the app's own login protects records. Changing the app's address does not import old records or configure DNS. Normal client updates do not reset the database.
 
 Old phone-only records are not deleted or automatically uploaded to the server. Export any needed local records using the old version before upgrading. This version uses shared-server records only.
 
@@ -26,7 +28,7 @@ Version 1.5 adds BS vehicle classes and driver changes, vehicle tyre inspections
 
 Version 1.6 bundles cleaned logo/banner artwork permanently, including the Android launcher. There is no branding upload step. Smaller text is larger and status colours are brighter. NSD is one average percentage; new and freshly remolded tyres start at 100%, and manual NSD entry is fitted-only. Existing three-point history remains intact and is shown as an average. Only admin can add/import vehicles. All staff can import tyres from Excel and record sales; sold tyres leave active stock and remain in the Sold tab with their full history and sale notes.
 
-[Blank tyre Excel template](https://github.com/daco1703/Tyre-Management/blob/main/downloads/Shepards-tyre-template.xlsx?raw=true). Use text cells for Tyre ID to preserve leading zeros. New/Used/Remold, Radial/Horse and Previous km are optional; defaults are New, Radial and 0. The seven supplied manufacturer logos are bundled unchanged; custom manufacturers use initials.
+[Blank tyre Excel template](https://github.com/daco1703/Tyre-Management/blob/main/downloads/Shepards-tyre-template.xlsx?raw=true). Use text cells for Tyre ID to preserve leading zeros. New/Used/Remold, Radial/Horse/Nylon and Previous km are optional; defaults are New, Radial and 0. The seven supplied manufacturer logos are bundled unchanged; custom manufacturers use initials.
 
 Version 1.7 refines cards, spacing, buttons, readable colours and logo sizing. The manufacturer dropdown is MRF, Apollo, CEAT, JK Tyre, Bridgestone, Michelin, Goodyear and Custom / other. Their original uploaded logos are bundled at full resolution, with proportions preserved. The tyre map groups positions 1–6 as Horse and 7–18 as Trolley, with a larger gap between rows 2 and 3.
 
